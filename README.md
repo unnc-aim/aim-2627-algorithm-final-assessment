@@ -1,2 +1,3 @@
-# aim-2526-final-assessment
-26届新队员 入队考核项目仓库
+# AIM Algorithm Team 2526 Final Assessment
+
+26 届 算法组新队员 入队考核项目仓库
