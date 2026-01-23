@@ -3,6 +3,7 @@
         "bringup",
         "grayscale",
         "lvxin",
+        "rosdep",
         "venv"
     ]
 }
