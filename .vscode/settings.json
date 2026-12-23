@@ -1,9 +1,16 @@
 {
     "cSpell.words": [
+        "armor",
         "bringup",
+        "cuda",
+        "CUDA",
         "grayscale",
+        "Lijie",
         "lvxin",
+        "nvcc",
+        "robomark",
         "rosdep",
+        "trtexec",
         "venv"
     ]
 }
