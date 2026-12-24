@@ -15,7 +15,7 @@
 3. 本机自带 C++ 编译环境，包含 g++ 13.3 和 CMake 3.28，可以使用 apt 安装所需的第三方库，但是你没有 sudo 权限。如果需要安装额外的系统依赖包，请联系审核申请辅助安装。
 4. 本机自带 ROS2 Jazzy 版本环境，可以使用 rosdep 安装所需的第三方 ROS2 包，但是你没有 sudo 权限。如果需要安装额外的系统依赖包，请联系审核申请辅助安装。
 5. 所有 ROS2 节点均需基于 ROS2 Jazzy 版本开发，ros2 已经安装完毕，位于 `/opt/ros/jazzy` 目录下，可以直接使用。你可以直接使用这个项目目录作为你的 ROS2 workspace 进行开发，将与 `ROS2` 相关项目放在 `src/` 目录下即可。开发机配有一块 NVIDIA RTX 4060 (8 GB) 显卡，如果你使用深度学习模型，可以考虑利用 GPU 来提升帧率，并在性能报告中说明是否使用了 GPU。
-   机器上已经预装了 CUDA Toolkit 13.5（`nvcc`）、TensorRT 11.5（`trtexec` 命令行工具及 Python 绑定）、OpenCV 4.6 开发库和 ffmpeg，可以直接使用。其中 `nvcc` 需要登录 shell 才会在 `PATH` 中，如果你在 IDE 或非登录终端里找不到它，请手动执行 `source /etc/profile.d/cuda.sh`。
+   机器上已经预装了 CUDA Toolkit 13.5（`nvcc`）、TensorRT 11.5（`trtexec` 命令行工具及 Python 绑定）、OpenCV 4.6 开发库和 ffmpeg，可以直接使用。
 6. 我们提供了一个在线数据标注平台 [RoboMark](https://robomark.unnc.space)，你可以使用用户名和密码自行注册账号。它支持创建数据集、上传图片、绘制标注框，并按训练/验证/测试集分割导出 YOLOv5、YOLOv8、YOLO Darknet、COCO 等格式。如果你需要自己标注或训练模型（见下方新增任务与附加题），可以考虑优先使用它；如果你在使用过程中碰到任何问题，可以通过 [issue](https://github.com/unnc-aim/RoboMark/issues) 向我们反馈。
 7. 下方所有涉及目录和文件路径的部分，如果不是以 `/` 开头，则是均相对于你的仓库根目录的相对路径表示。请注意文件路径和命名的正确性。
 8. 开发机由多人共用，同一个 ROS 网络中会同时运行多位同学的节点。为了互不干扰，你的所有 ROS2 节点和话题都必须放在以 `/2627assessment/自己的学校邮箱前缀/` 开头的命名空间下，其中“学校邮箱前缀”指你的学校邮箱 `@` 之前的部分。例如邮箱为 `hvysh2@nottingham.edu.cn`，则命名空间为 `/2627assessment/hvysh2/`。
@@ -85,7 +85,7 @@
    - 在视频帧上绘制每个追踪 ID 从出现到当前帧的完整移动轨迹，并将处理后的视频帧发布到名为 `/output_track_video` 的话题，消息类型同上
    - 将轨迹视频保存为 `out/output_track_video.mp4`，保存方式自定
    - 请将该节点的代码放在 `src/armor_tracker` 目录下，并提供相应的 `package.xml` 和 `CMakeLists.txt` 或 `setup.py` 文件以便编译和运行
-2. 在第 9 题的基础上，增加对装甲板**编号（1 ~ 7）**的识别，将编号加入 `/armor_detections` 消息并标注在装甲板检测视频中。
+2. 在第 9 题的基础上，增加对装甲板 **编号（1 ~ 7）** 的识别，将编号加入 `/armor_detections` 消息并标注在装甲板检测视频中。
 3. 使用 [RoboMark](https://robomark.unnc.space) 标注属于你自己的数据集，并用于训练或微调你的检测模型：
    - 从公开视频中抽取帧作为图片，上传到 RoboMark 并创建数据集，为每个机器人或装甲板标注类别（装甲板需标注阵营，如已完成附加题第 2 题可包含编号）
    - 在 RoboMark 中设置训练集、验证集、测试集的分割比例并导出为 YOLO 格式
