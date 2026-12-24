@@ -2,7 +2,7 @@
 
 ## 已知条件
 
-1. 在开发机的 `/home/materials` 目录下有一个视频片段 `input.mp4`，这是一段工业相机录下的赛场录像。你的代码或者配置文件中需要使用这个视频作为输入，可以这个路径硬编码在你的项目中： `/home/materials/input.mp4`。这个录像（以及完整原版/压缩版）你也可以从这个地方下载到你的本机，进行一些预览或者调试：[https://ug.link/hnrobert-nas/filemgr/share-download/?id=9f16553101054394bea5c1bd90c0d8b3](https://ug.link/hnrobert-nas/filemgr/share-download/?id=9f16553101054394bea5c1bd90c0d8b3)
+1. 在开发机的 `/home/materials` 目录下有一个视频片段 `input.mp4`，这是一段工业相机录下的赛场录像。你的代码或者配置文件中需要使用这个视频作为输入，可以把这个路径硬编码在你的项目中： `/home/materials/input.mp4`。这个录像（以及完整原版/压缩版）你也可以从这个地方下载到你的本机，进行一些预览或者调试：[https://ug.link/hnrobert-nas/filemgr/share-download/?id=9f16553101054394bea5c1bd90c0d8b3](https://ug.link/hnrobert-nas/filemgr/share-download/?id=9f16553101054394bea5c1bd90c0d8b3)
 2. 本机自带 Python 3.12 环境（Ubuntu 24.04），可以使用 pip 安装所需的第三方库但是必须安装在 venv 虚拟环境中，禁止使用系统全局的 Python 环境 pip 安装任何包。系统 Python 默认没有安装 pip，请先创建虚拟环境，再在其中使用 pip。
 
    创建虚拟环境时请加上 `--system-site-packages` 选项：
